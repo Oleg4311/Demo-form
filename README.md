@@ -2,7 +2,7 @@
 
 Веб-компонент `<hint-widget>` на чистом JavaScript: пользователь вводит название, ИНН, ОГРН или адрес, выбирает организацию из подсказок [DaData](https://dadata.ru), и поля формы заполняются автоматически. Сделан 17 марта 2023 года (по датам коммитов), автор: Олег ([Oleg4311](https://github.com/Oleg4311)), full-stack разработчик.
 
-**Демо (GitHub Pages):** https://oleg4311.github.io/Demo-form/
+**Демо (GitHub Pages):** https://oleg4311.github.io/dadata-company-form/
 
 ![Список подсказок](docs/screenshot.png)
 
