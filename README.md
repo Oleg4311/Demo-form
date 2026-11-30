@@ -38,7 +38,7 @@ python -m http.server 8000
 
 ## Что поправлено позже
 
-В 2026 году с помощью Claude Code:
+В 2026 году:
 
 - записи без адреса больше не ломают список и заполнение формы;
 - у ИП не остаётся лишний разделитель после ИНН;
@@ -50,4 +50,4 @@ python -m http.server 8000
 
 ## English
 
-A vanilla JavaScript web component (March 2023) that autocompletes Russian company and sole-proprietor details using the DaData suggestions API. No build step; serve the folder statically. `form.js` contains a client-side API key (intended by DaData for page code); use your own key for your own deployment. Verified with intercepted, synthetic API responses only. Fixes and this README were added in 2026 with Claude Code; the original state is tagged `original`.
+A vanilla JavaScript web component (March 2023) that autocompletes Russian company and sole-proprietor details using the DaData suggestions API. No build step; serve the folder statically. `form.js` contains a client-side API key (intended by DaData for page code); use your own key for your own deployment. Verified with intercepted, synthetic API responses only. Fixes and this README were added in 2026; the original state is tagged `original`.
