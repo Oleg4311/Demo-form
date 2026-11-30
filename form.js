@@ -89,6 +89,8 @@ class Form extends HTMLElement {
       )
       .then(response => response.text())
       .then(result => {
+        // Ответ на уже изменённый запрос не показываем.
+        if (query !== this.searchEl.value) return;
         const data = JSON.parse(result).suggestions;
         this.suggestions = [...data];
         this.setAttribute("open", true);
@@ -125,7 +127,7 @@ class Form extends HTMLElement {
     if (this.suggestions.length > 0) {
       const hint = document.createElement("p");
       hint.className = "suggestions__hint";
-      hint.innerHTML = "Выберите вариант или продолжите ввод";
+      hint.textContent = "Выберите вариант или продолжите ввод";
       this.suggestionsEl.appendChild(hint);
 
       this.suggestions.forEach((item) => {
@@ -133,10 +135,10 @@ class Form extends HTMLElement {
         li.className = "suggestions__item";
         const title = document.createElement("p");
         title.className = "title";
-        title.innerHTML = item.value;
+        title.textContent = item.value;
         const info = document.createElement("p");
         info.className = "info";
-        info.innerHTML = item.data.inn + " " + item.data.address.value;
+        info.textContent = [item.data.inn, item.data.address?.value].filter(Boolean).join(" ");
         
         li.appendChild(title);
         li.appendChild(info);
@@ -164,16 +166,15 @@ class Form extends HTMLElement {
       this.nameFullEl.value = data.name.full_with_opf || "";
     }
   
-    this.innEl.value = [data.inn, data.kpp].join(" / ");
+    this.innEl.value = [data.inn, data.kpp].filter(Boolean).join(" / ");
 
-    if (data.address) {
-      var address = "";
-      if (data.address.data.qc == "0") {
-        address = [data.address.data.postal_code, data.address.value].join(", ");
-      } else {
-        address = data.address.data.source;
-      }
-      this.addressEl.value = address;
+    const { address } = data;
+    if (!address) {
+      this.addressEl.value = "";
+    } else if (address.data?.qc == "0") {
+      this.addressEl.value = [address.data.postal_code, address.value].filter(Boolean).join(", ");
+    } else {
+      this.addressEl.value = address.data?.source || address.value || "";
     }
     this.setAttribute("query", "");
     this.setAttribute("open", false);
